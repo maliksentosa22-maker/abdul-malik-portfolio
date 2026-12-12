@@ -19,6 +19,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   })[char]);
   const text = escapeHTML;
   const tags = items => `<div class="chips">${items.map(item => `<span>${text(item)}</span>`).join("")}</div>`;
+  const navigation = [...data.navigation];
+  if (!navigation.some(item => item.id === "comments")) {
+    const contactIndex = navigation.findIndex(item => item.id === "contact");
+    navigation.splice(contactIndex < 0 ? navigation.length : contactIndex, 0, {
+      label: "Komentar",
+      id: "comments"
+    });
+  }
   const externalLink = (url, label, className = "btn btn-ghost btn-sm") => {
     const safeURL = /^https?:\/\//i.test(url) ? url : "#";
     return `<a class="${className}" href="${text(safeURL)}" target="_blank" rel="noopener noreferrer">${text(label)}</a>`;
@@ -27,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.title = `${data.profile.name} | Portofolio Pribadi`;
   $('meta[name="description"]').content = data.profile.introduction;
   $(".logo").innerHTML = `<span>${text(data.profile.name.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase())}</span>${text(data.profile.name.toUpperCase())}`;
-  $("#menu").innerHTML = data.navigation.map((item, index) =>
+  $("#menu").innerHTML = navigation.map((item, index) =>
     `<li><a href="#${text(item.id)}"${index === 0 ? ' class="active"' : ""}>${text(item.label)}</a></li>`
   ).join("");
 
@@ -145,6 +153,24 @@ document.addEventListener("DOMContentLoaded", async () => {
       <div class="gallery">${data.gallery.map(photo => `<img src="${text(photo.src)}" alt="${text(photo.alt)}" loading="lazy" tabindex="0">`).join("")}</div>
     </div></section>
 
+    <section id="comments"><div class="container">
+      <h2 class="reveal">KOMENTAR <span class="grad-text">PENGUNJUNG</span></h2>
+      <p class="lead reveal">Tinggalkan pesan atau tanggapan. Komentar akan tampil setelah ditinjau.</p>
+      <div class="comments-layout">
+        <form id="commentForm" class="card comment-form">
+          <label for="commentName">Nama panggilan</label>
+          <input id="commentName" name="name" type="text" maxlength="60" autocomplete="nickname" required>
+          <label for="commentMessage">Komentar</label>
+          <textarea id="commentMessage" name="message" maxlength="2000" rows="5" required></textarea>
+          <button class="btn btn-primary" type="submit">Kirim komentar</button>
+          <p id="commentFormStatus" class="comment-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="publicCommentList" class="public-comment-list" aria-live="polite" aria-busy="true">
+          <p class="comment-empty">Memuat komentar...</p>
+        </div>
+      </div>
+    </div></section>
+
     <section id="contact"><div class="container contact">
       <h2 class="reveal">MARI <span class="grad-text">TERHUBUNG</span></h2>
       <p class="lead reveal">Saya terbuka untuk bertukar ide, berdiskusi, dan berkolaborasi.</p>
@@ -155,6 +181,86 @@ document.addEventListener("DOMContentLoaded", async () => {
         </a>`).join("")}
       </div>
     </div></section>`;
+
+  const commentForm = $("#commentForm");
+  const commentFormStatus = $("#commentFormStatus");
+  const publicCommentList = $("#publicCommentList");
+  const commentSubmitButton = $('button[type="submit"]', commentForm);
+  const setCommentFormStatus = (message, type = "") => {
+    commentFormStatus.textContent = message;
+    commentFormStatus.className = `comment-form-status${type ? ` ${type}` : ""}`;
+  };
+
+  function renderPublicComments(comments) {
+    publicCommentList.replaceChildren();
+    publicCommentList.setAttribute("aria-busy", "false");
+    if (!comments.length) {
+      const empty = document.createElement("p");
+      empty.className = "comment-empty";
+      empty.textContent = "Belum ada komentar yang disetujui. Jadilah yang pertama berkomentar.";
+      publicCommentList.append(empty);
+      return;
+    }
+
+    comments.forEach(comment => {
+      const card = document.createElement("article");
+      card.className = "comment-card";
+      const heading = document.createElement("h3");
+      heading.textContent = comment.name;
+      const time = document.createElement("time");
+      const date = new Date(comment.created_at);
+      time.dateTime = comment.created_at;
+      time.textContent = Number.isNaN(date.getTime())
+        ? comment.created_at
+        : date.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+      const message = document.createElement("p");
+      message.textContent = comment.message;
+      card.append(heading, time, message);
+      publicCommentList.append(card);
+    });
+  }
+
+  async function loadPublicComments() {
+    publicCommentList.setAttribute("aria-busy", "true");
+    try {
+      renderPublicComments(await window.portfolioStore.loadComments());
+    } catch (error) {
+      publicCommentList.replaceChildren();
+      const failed = document.createElement("p");
+      failed.className = "comment-empty comment-error";
+      failed.textContent = `Komentar tidak dapat dimuat. ${error.message}`;
+      publicCommentList.append(failed);
+      publicCommentList.setAttribute("aria-busy", "false");
+    }
+  }
+
+  if (window.portfolioStore.isConfigured()) {
+    loadPublicComments();
+  } else {
+    publicCommentList.setAttribute("aria-busy", "false");
+    publicCommentList.querySelector(".comment-empty").textContent =
+      "Komentar akan aktif setelah Supabase selesai dikonfigurasi.";
+    commentSubmitButton.disabled = true;
+    setCommentFormStatus("Form komentar belum aktif.", "comment-error");
+  }
+
+  commentForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    commentSubmitButton.disabled = true;
+    setCommentFormStatus("Mengirim komentar...");
+    try {
+      await window.portfolioStore.submitComment(
+        $("#commentName").value,
+        $("#commentMessage").value
+      );
+      commentForm.reset();
+      setCommentFormStatus("Komentar terkirim dan menunggu persetujuan admin.", "comment-success");
+    } catch (error) {
+      setCommentFormStatus(error.message, "comment-error");
+    } finally {
+      commentSubmitButton.disabled = false;
+    }
+  });
 
   const roleTyping = $("#roleTyping");
   if (data.profile.roles.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -182,6 +182,60 @@
     return true;
   }
 
+  async function loadComments(includeAll = false) {
+    const fields = includeAll
+      ? "id,name,message,status,created_at"
+      : "id,name,message,created_at";
+    const visibilityFilter = includeAll ? "" : "&status=eq.approved";
+    const limit = includeAll ? 200 : 50;
+    const rows = await request(
+      `/rest/v1/portfolio_comments?select=${fields}${visibilityFilter}&order=created_at.desc&limit=${limit}`,
+      { authenticated: includeAll }
+    );
+    if (!Array.isArray(rows)) throw new Error("Respons komentar dari database tidak valid.");
+    return rows;
+  }
+
+  async function submitComment(name, message) {
+    const cleanName = typeof name === "string" ? name.trim() : "";
+    const cleanMessage = typeof message === "string" ? message.trim() : "";
+    if (cleanName.length < 1 || cleanName.length > 60) {
+      throw new Error("Nama panggilan harus berisi 1–60 karakter.");
+    }
+    if (cleanMessage.length < 1 || cleanMessage.length > 2000) {
+      throw new Error("Komentar harus berisi 1–2000 karakter.");
+    }
+    await request("/rest/v1/portfolio_comments", {
+      method: "POST",
+      body: { name: cleanName, message: cleanMessage },
+      prefer: "return=minimal"
+    });
+  }
+
+  async function updateCommentStatus(id, status) {
+    if (!Number.isSafeInteger(id) || id < 1 ||
+        !["pending", "approved", "rejected"].includes(status)) {
+      throw new Error("Permintaan moderasi komentar tidak valid.");
+    }
+    await request(`/rest/v1/portfolio_comments?id=eq.${id}`, {
+      method: "PATCH",
+      body: { status },
+      authenticated: true,
+      prefer: "return=minimal"
+    });
+  }
+
+  async function deleteComment(id) {
+    if (!Number.isSafeInteger(id) || id < 1) {
+      throw new Error("ID komentar tidak valid.");
+    }
+    await request(`/rest/v1/portfolio_comments?id=eq.${id}`, {
+      method: "DELETE",
+      authenticated: true,
+      prefer: "return=minimal"
+    });
+  }
+
   async function signOut() {
     const session = getSession();
     if (!session) return;
@@ -202,6 +256,10 @@
     signIn,
     loadAdminContent,
     savePortfolioContent,
+    loadComments,
+    submitComment,
+    updateCommentStatus,
+    deleteComment,
     signOut
   };
 })();

@@ -8,7 +8,7 @@
 <title>Kelola Portofolio | Abdul Malik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=1">
+<link rel="stylesheet" href="css/admin.css?v=2">
 </head>
 <body>
 <main class="admin-shell">
@@ -50,10 +50,29 @@
       <button id="saveButton" class="button button-primary" type="button">Simpan &amp; publikasikan</button>
     </div>
   </section>
+
+  <section id="commentsPanel" class="panel comments-panel" hidden>
+    <div class="editor-heading">
+      <div>
+        <h2>Komentar pengunjung</h2>
+        <p>Komentar baru menunggu persetujuan sebelum tampil di halaman publik.</p>
+      </div>
+      <button id="reloadCommentsButton" class="button button-secondary" type="button">Muat ulang</button>
+    </div>
+    <label for="commentFilter">Tampilkan</label>
+    <select id="commentFilter">
+      <option value="pending">Menunggu persetujuan</option>
+      <option value="approved">Sudah disetujui</option>
+      <option value="rejected">Ditolak</option>
+      <option value="all">Semua komentar</option>
+    </select>
+    <p id="commentStatus" class="notice notice-info" role="status" aria-live="polite"></p>
+    <div id="adminCommentList" class="admin-comment-list"></div>
+  </section>
 </main>
 <script src="js/supabase-config.js?v=1"></script>
-<script src="js/supabase-client.js?v=1"></script>
-<script src="js/portfolio-data.js?v=15"></script>
-<script src="js/admin.js?v=1"></script>
+<script src="js/supabase-client.js?v=2"></script>
+<script src="js/portfolio-data.js?v=16"></script>
+<script src="js/admin.js?v=2"></script>
 </body>
 </html>

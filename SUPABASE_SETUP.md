@@ -13,9 +13,9 @@ Portofolio publik tetap di-host sebagai situs statis GitHub Pages. Supabase meny
 1. Di Supabase buka **Authentication → Users**, buat satu pengguna admin menggunakan email Anda dan password yang kuat. Jangan aktifkan pendaftaran publik.
 2. Salin **User UID** akun tersebut.
 3. Buka `supabase/migrations/20261212000000_portfolio_content.sql`. Ganti setiap nilai UUID `00000000-0000-0000-0000-000000000000` dengan UID admin Anda.
-4. Jalankan SQL yang sudah disesuaikan melalui **SQL Editor** Supabase.
+4. Jalankan seluruh SQL yang sudah disesuaikan melalui **SQL Editor** Supabase. Jika sebelumnya sudah menjalankan versi awal, jalankan kembali file terbaru ini untuk membuat tabel komentar.
 
-Row Level Security mengizinkan siapa pun membaca konten publik, tetapi hanya UID admin yang ditetapkan dapat membuat atau mengubah konten.
+Row Level Security mengizinkan siapa pun membaca konten portofolio dan komentar yang disetujui, serta mengirim komentar baru berstatus menunggu. Hanya UID admin yang ditetapkan dapat mengubah konten, membaca antrean moderasi, menyetujui/menolak, atau menghapus komentar.
 
 ## 3. Publikasikan
 
@@ -25,6 +25,8 @@ Push file situs ke branch yang dipakai GitHub Pages. Setelah Pages aktif:
 - Panel admin: `/admin.html`
 
 Masuk ke panel menggunakan akun admin Supabase. Editor menerima seluruh data portofolio dalam format JSON; tombol **Simpan & publikasikan** menyimpan langsung ke database. Perubahan data akan tampil di halaman publik tanpa perlu mengubah atau membangun ulang situs.
+
+Komentar pengunjung harus berisi nama panggilan dan pesan. Komentar baru berstatus menunggu dan hanya tampil di publik setelah disetujui dari bagian **Komentar pengunjung** di panel admin.
 
 Jika row database belum ada, editor memuat data bawaan dari `js/portfolio-data.js` dan membuat row saat pertama kali disimpan. Bila Supabase belum dikonfigurasi atau tidak dapat diakses, halaman publik menampilkan data bawaan serta pemberitahuan yang jelas.
 

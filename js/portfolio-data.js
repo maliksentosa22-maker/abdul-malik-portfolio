@@ -8,6 +8,7 @@ window.PORTFOLIO_DATA = {
     { label: "Proyek", id: "projects" },
     { label: "Usaha", id: "business" },
     { label: "Organisasi", id: "organization" },
+    { label: "Komentar", id: "comments" },
     { label: "Kontak", id: "contact" }
   ],
   profile: {

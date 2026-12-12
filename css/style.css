@@ -348,6 +348,25 @@ nav ul a.active::after { transform: scaleX(1); }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 15px; padding: 8px 0; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); object-fit: cover; cursor: zoom-in; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .gallery img:hover { transform: translateY(-5px); border-color: rgba(135, 157, 255, .42); box-shadow: 0 18px 34px rgba(0, 0, 0, .35); }
+.comments-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: 22px; }
+.comment-form { display: grid; gap: 10px; }
+.comment-form label { color: #d7deec; font-size: .78rem; font-weight: 700; }
+.comment-form input,
+.comment-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: rgba(3, 7, 14, .72); color: var(--white); font: inherit; }
+.comment-form input:focus,
+.comment-form textarea:focus { border-color: #8ca6ff; box-shadow: 0 0 0 3px rgba(101, 133, 255, .16); }
+.comment-form textarea { min-height: 135px; resize: vertical; }
+.comment-form button { justify-self: start; }
+.comment-form button:disabled { cursor: wait; opacity: .58; }
+.comment-form-status { min-height: 1.5em; margin: 0; color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
+.comment-success { color: #a9e5ca; }
+.comment-error { color: #ffc2c2; }
+.public-comment-list { display: grid; gap: 12px; }
+.comment-card { padding: 17px 19px; border: 1px solid var(--line); border-radius: 14px; background: rgba(16, 24, 39, .62); }
+.comment-card h3 { margin: 0 0 2px; font-size: .9rem; }
+.comment-card time { display: block; margin-bottom: 10px; color: var(--muted); font-size: .68rem; }
+.comment-card p { margin: 0; color: #d0d7e5; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-empty { margin: 0; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: .82rem; }
 
 /* Contact and footer */
 .contact { text-align: center; }
@@ -429,6 +448,7 @@ footer .copy { margin: 27px 0 0; padding-top: 17px; border-top: 1px solid var(--
   .scroll-cue { bottom: 23px; font-size: .56rem; }
   .about,
   .org { grid-template-columns: 1fr; gap: 38px; }
+  .comments-layout { grid-template-columns: 1fr; }
   .about-img { width: min(320px, 84%); }
   .g2,
   .g3,
