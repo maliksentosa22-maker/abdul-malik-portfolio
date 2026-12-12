@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090d">
+<title>Kelola Portofolio | Abdul Malik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css?v=1">
+</head>
+<body>
+<main class="admin-shell">
+  <a class="back-link" href="./">← Kembali ke halaman publik</a>
+  <header class="admin-heading">
+    <span class="eyebrow">PANEL PRIBADI</span>
+    <h1>Kelola <span>Portofolio</span></h1>
+    <p>Masuk untuk mengubah konten yang tampil di halaman publik.</p>
+  </header>
+
+  <p id="setupNotice" class="notice notice-info" role="status" hidden>
+    Hubungkan proyek Supabase terlebih dahulu. Panduan konfigurasi tersedia di
+    <a href="SUPABASE_SETUP.md">SUPABASE_SETUP.md</a>.
+  </p>
+  <p id="statusMessage" class="notice" role="status" aria-live="polite" hidden></p>
+
+  <form id="loginForm" class="panel login-panel">
+    <h2>Masuk admin</h2>
+    <label for="email">Email admin</label>
+    <input id="email" name="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button button-primary" type="submit">Masuk</button>
+  </form>
+
+  <section id="editorPanel" class="panel editor-panel" hidden>
+    <div class="editor-heading">
+      <div>
+        <h2>Konten portofolio</h2>
+        <p>Perubahan akan langsung tersimpan ke database dan ditampilkan di halaman publik.</p>
+      </div>
+      <button id="signOutButton" class="button button-secondary" type="button">Keluar</button>
+    </div>
+    <label for="contentEditor">Data portofolio (JSON)</label>
+    <p class="editor-help">Edit teks atau tautan di bawah. Pertahankan tanda kurung dan susunan objek/daftar agar data tetap valid.</p>
+    <textarea id="contentEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="editor-actions">
+      <button id="reloadButton" class="button button-secondary" type="button">Muat ulang dari database</button>
+      <button id="saveButton" class="button button-primary" type="button">Simpan &amp; publikasikan</button>
+    </div>
+  </section>
+</main>
+<script src="js/supabase-config.js?v=1"></script>
+<script src="js/supabase-client.js?v=1"></script>
+<script src="js/portfolio-data.js?v=15"></script>
+<script src="js/admin.js?v=1"></script>
+</body>
+</html>

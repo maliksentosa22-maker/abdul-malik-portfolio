@@ -1,5 +1,11 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const data = window.PORTFOLIO_DATA;
+document.addEventListener("DOMContentLoaded", async () => {
+  const result = await window.portfolioStore.loadPublicContent(window.PORTFOLIO_DATA);
+  const data = result.data;
+  const contentNotice = document.getElementById("contentNotice");
+  if (result.message) {
+    contentNotice.textContent = result.message;
+    contentNotice.hidden = false;
+  }
   if (!data) throw new Error("Portfolio data failed to load.");
 
   const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -181,6 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return item ? `<li><a href="#${text(item.id)}">${text(item.label)}</a></li>` : "";
       }).join("")}</ul>
       <ul id="socials">${data.contacts.filter(contact => ["instagram", "github"].includes(contact.type)).map(contact => `<li>${externalLink(contactHref(contact), contact.label, "")}</li>`).join("")}</ul>
+      <ul><li><a href="admin.html">Kelola portofolio</a></li></ul>
     </div>
     <p class="copy">© <span id="year">${new Date().getFullYear()}</span> ${text(data.profile.name)}. All rights reserved.</p>
   </div>`;
