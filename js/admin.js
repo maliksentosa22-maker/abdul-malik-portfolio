@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const commentFilter = document.getElementById("commentFilter");
   const contentEditor = document.getElementById("contentEditor");
   const saveButton = document.getElementById("saveButton");
-  let hasDatabaseContent = false;
 
   const showStatus = (message, type) => {
     statusMessage.textContent = message;
@@ -26,15 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadContent() {
     setBusy(true);
     try {
-      const result = await store.loadAdminContent(window.PORTFOLIO_DATA);
-      contentEditor.value = JSON.stringify(result.content, null, 2);
-      hasDatabaseContent = result.exists;
-      showStatus(
-        result.exists
-          ? "Konten berhasil dimuat dari database."
-          : "Database belum berisi konten. Data awal bawaan akan dipublikasikan saat Anda menyimpan.",
-        "success"
-      );
+      const content = await store.loadAdminContent();
+      contentEditor.value = JSON.stringify(content, null, 2);
+      showStatus("Konten berhasil dimuat dari database.", "success");
     } catch (error) {
       showStatus(error.message, "error");
     } finally {
@@ -136,13 +129,19 @@ document.addEventListener("DOMContentLoaded", () => {
     await Promise.all([loadContent(), loadComments()]);
   }
 
-  if (!store.isConfigured()) {
-    setupNotice.hidden = false;
-    loginForm.querySelector("button").disabled = true;
-    showStatus("Tambahkan URL proyek dan anon key Supabase di js/supabase-config.js.", "error");
-  } else if (store.hasSession()) {
-    showEditor();
+  async function restoreSession() {
+    try {
+      await store.checkAdminSession();
+      await showEditor();
+    } catch (error) {
+      if (error.status !== 401) {
+        setupNotice.hidden = false;
+        showStatus(error.message, "error");
+      }
+    }
   }
+
+  restoreSession();
 
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -153,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
       loginForm.reset();
       await showEditor();
     } catch (error) {
+      if (error.status === 503 || error.message.includes("Backend PHP")) setupNotice.hidden = false;
       showStatus(error.message, "error");
     } finally {
       submitButton.disabled = false;
@@ -192,8 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setBusy(true);
     try {
       const content = JSON.parse(contentEditor.value);
-      await store.savePortfolioContent(content, hasDatabaseContent);
-      hasDatabaseContent = true;
+      await store.savePortfolioContent(content);
       showStatus("Perubahan berhasil disimpan dan sudah dipublikasikan.", "success");
     } catch (error) {
       showStatus(error instanceof SyntaxError
@@ -212,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       loginForm.hidden = false;
       showStatus("Anda sudah keluar dari panel admin.", "success");
     } catch (error) {
-      showStatus(`Sesi lokal sudah dihapus, tetapi Supabase gagal mengonfirmasi logout. ${error.message}`, "error");
+      showStatus(`Sesi lokal sudah dihapus, tetapi backend gagal mengonfirmasi logout. ${error.message}`, "error");
       editorPanel.hidden = true;
       commentsPanel.hidden = true;
       loginForm.hidden = false;

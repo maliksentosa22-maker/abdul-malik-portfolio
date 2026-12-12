@@ -1,12 +1,16 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const result = await window.portfolioStore.loadPublicContent(window.PORTFOLIO_DATA);
-  const data = result.data;
+  let data;
   const contentNotice = document.getElementById("contentNotice");
-  if (result.message) {
-    contentNotice.textContent = result.message;
+  try {
+    data = await window.portfolioStore.loadPublicContent();
+  } catch (error) {
+    contentNotice.textContent = `Portofolio tidak dapat dimuat dari database. ${error.message}`;
+    contentNotice.dataset.state = "error";
     contentNotice.hidden = false;
+    document.getElementById("portfolio").innerHTML =
+      '<section><div class="container"><p class="lead">Pastikan Apache, PHP, dan MySQL aktif serta database telah disiapkan.</p></div></section>';
+    return;
   }
-  if (!data) throw new Error("Portfolio data failed to load.");
 
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -234,15 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  if (window.portfolioStore.isConfigured()) {
-    loadPublicComments();
-  } else {
-    publicCommentList.setAttribute("aria-busy", "false");
-    publicCommentList.querySelector(".comment-empty").textContent =
-      "Komentar akan aktif setelah Supabase selesai dikonfigurasi.";
-    commentSubmitButton.disabled = true;
-    setCommentFormStatus("Form komentar belum aktif.", "comment-error");
-  }
+  loadPublicComments();
 
   commentForm.addEventListener("submit", async event => {
     event.preventDefault();
