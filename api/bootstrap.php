@@ -17,6 +17,8 @@ function json_response(array $payload, int $status = 200): void
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
@@ -86,11 +88,48 @@ function start_admin_session(): void
     session_start();
 }
 
+function start_public_session(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+
+    ini_set('session.use_strict_mode', '1');
+    $https = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+    session_name('abdul_malik_public');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
 function require_admin(): void
 {
     start_admin_session();
     if (empty($_SESSION['admin_id'])) {
         throw new ApiException('Silakan masuk ke panel admin terlebih dahulu.', 401);
+    }
+    $lastActivity = (int)($_SESSION['admin_last_activity'] ?? 0);
+    if ($lastActivity < 1 || time() - $lastActivity > 1800) {
+        $_SESSION = [];
+        session_destroy();
+        throw new ApiException('Sesi admin berakhir karena tidak aktif. Silakan masuk kembali.', 401);
+    }
+    $_SESSION['admin_last_activity'] = time();
+}
+
+function require_public_csrf(): void
+{
+    start_public_session();
+    $expected = $_SESSION['public_csrf_token'] ?? '';
+    $provided = $_SERVER['HTTP_X_PUBLIC_CSRF_TOKEN'] ?? '';
+    if (!is_string($expected) || $expected === '' || !is_string($provided) ||
+        !hash_equals($expected, $provided)) {
+        throw new ApiException('Sesi pengiriman tidak valid. Muat ulang halaman lalu coba lagi.', 403);
     }
 }
 
@@ -165,6 +204,12 @@ function format_comment_dates(array $comments): array
         $timestamp = strtotime($comment['created_at'] . ' UTC');
         if ($timestamp !== false) {
             $comment['created_at'] = gmdate(DATE_ATOM, $timestamp);
+        }
+        if (!empty($comment['reply_created_at'])) {
+            $replyTimestamp = strtotime($comment['reply_created_at'] . ' UTC');
+            if ($replyTimestamp !== false) {
+                $comment['reply_created_at'] = gmdate(DATE_ATOM, $replyTimestamp);
+            }
         }
     }
     unset($comment);

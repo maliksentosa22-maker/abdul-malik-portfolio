@@ -1,3 +1,6 @@
+RewriteEngine On
+RewriteRule ^admin/?$ admin.html [L,QSA]
+
 <Files "config.local.php">
   Require all denied
 </Files>

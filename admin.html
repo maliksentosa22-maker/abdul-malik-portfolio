@@ -7,70 +7,291 @@
 <meta name="theme-color" content="#08090d">
 <title>Kelola Portofolio | Abdul Malik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css?v=8">
 </head>
 <body>
 <main class="admin-shell">
-  <a class="back-link" href="./">← Kembali ke halaman publik</a>
-  <header class="admin-heading">
-    <span class="eyebrow">PANEL PRIBADI</span>
-    <h1>Kelola <span>Portofolio</span></h1>
-    <p>Masuk untuk mengubah konten yang tampil di halaman publik.</p>
-  </header>
+  <div id="authView" class="auth-layout">
+    <a class="back-link" href="./"><span aria-hidden="true">←</span> Kembali ke halaman publik</a>
+    <div class="auth-content">
+      <section class="auth-showcase" aria-label="Informasi panel admin">
+        <a class="admin-brand" href="./admin.html" aria-label="Portfolio Control Center">
+          <span class="admin-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 23.5 15.8 6l9.1 17.5H7Z"/><path d="M12 19h8M16 15v9"/></svg>
+          </span>
+          <span>PORTFOLIO <small>CONTROL CENTER</small></span>
+        </a>
+        <div class="auth-pitch">
+          <span class="eyebrow">RUANG KERJA ADMIN</span>
+          <h1>Kelola portofolio dengan <span>lebih terarah.</span></h1>
+          <p>Kontrol konten, moderasi komentar, dan pengaturan akun dalam satu ruang kerja yang aman.</p>
+        </div>
+        <div class="auth-security">
+          <span class="security-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span><strong>Akses terlindungi</strong><small>Sesi admin dan perubahan konten diverifikasi server.</small></span>
+        </div>
+      </section>
 
-  <p id="setupNotice" class="notice notice-info" role="status" hidden>
-    Siapkan backend PHP dan database MySQL. Ikuti
-    <a href="MYSQL_SETUP.md">panduan XAMPP</a>.
-  </p>
-  <p id="statusMessage" class="notice" role="status" aria-live="polite" hidden></p>
-
-  <form id="loginForm" class="panel login-panel">
-    <h2>Masuk admin</h2>
-    <label for="email">Email admin</label>
-    <input id="email" name="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
-    <button class="button button-primary" type="submit">Masuk</button>
-  </form>
-
-  <section id="editorPanel" class="panel editor-panel" hidden>
-    <div class="editor-heading">
-      <div>
-        <h2>Konten portofolio</h2>
-        <p>Perubahan akan langsung tersimpan ke database dan ditampilkan di halaman publik.</p>
-      </div>
-      <button id="signOutButton" class="button button-secondary" type="button">Keluar</button>
+      <section class="auth-form-column" aria-label="Masuk ke panel admin">
+        <p id="setupNotice" class="notice notice-info" role="status" hidden>
+          Siapkan backend PHP dan database MySQL. Ikuti <a href="MYSQL_SETUP.md">panduan XAMPP</a>.
+        </p>
+        <form id="loginForm" class="panel login-panel">
+          <div class="login-heading">
+            <span class="login-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M9 12h6M12 9v6"/></svg>
+            </span>
+            <span class="eyebrow">ADMIN ACCESS</span>
+          </div>
+          <h2>Selamat datang kembali</h2>
+          <p class="login-description">Masuk dengan akun administrator untuk melanjutkan.</p>
+          <label for="email">Email admin</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit">
+            <span>Masuk ke dashboard</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="login-footnote"><span aria-hidden="true">●</span> Koneksi aman · Sesi privat</p>
+        </form>
+      </section>
     </div>
-    <label for="contentEditor">Data portofolio (JSON)</label>
-    <p class="editor-help">Edit teks atau tautan di bawah. Pertahankan tanda kurung dan susunan objek/daftar agar data tetap valid.</p>
-    <textarea id="contentEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-    <div class="editor-actions">
-      <button id="reloadButton" class="button button-secondary" type="button">Muat ulang dari database</button>
-      <button id="saveButton" class="button button-primary" type="button">Simpan &amp; publikasikan</button>
+  </div>
+
+  <section id="adminApp" class="admin-app" hidden>
+    <aside id="adminSidebar" class="admin-sidebar">
+      <a class="admin-brand" href="./admin.html" aria-label="Portfolio Control Center">
+        <span class="admin-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 23.5 15.8 6l9.1 17.5H7Z"/><path d="M12 19h8M16 15v9"/></svg>
+        </span>
+        <span class="brand-wordmark">PORTFOLIO <small>CONTROL CENTER</small></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav id="adminNavigation" class="admin-navigation" aria-label="Navigasi dashboard">
+        <button class="admin-nav-link is-active" type="button" data-admin-view="overview" title="Ikhtisar" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg><span>Ikhtisar</span>
+        </button>
+        <button class="admin-nav-link" type="button" data-admin-view="content" title="Konten website">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v13H3V6a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Konten website</span>
+        </button>
+        <button class="admin-nav-link" type="button" data-admin-view="comments" title="Komentar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h2A7.5 7.5 0 0 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Komentar</span><span id="sidebarUnreadCount" class="nav-count" hidden>0</span>
+        </button>
+        <button class="admin-nav-link" type="button" data-admin-view="account" title="Akun & keamanan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M18 8h3m-1.5-1.5v3"/></svg><span>Akun &amp; keamanan</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+          <span id="adminAvatar" class="admin-avatar" aria-hidden="true">AM</span>
+          <span class="sidebar-profile-copy"><strong>Administrator</strong><small id="sidebarAdminEmail">Memuat sesi...</small></span>
+        </div>
+        <p class="sidebar-version">PORTFOLIO ADMIN <span>·</span> SECURE SESSION</p>
+      </div>
+    </aside>
+    <button id="sidebarScrim" class="sidebar-scrim" type="button" aria-label="Tutup menu navigasi" tabindex="-1"></button>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-leading">
+          <button id="sidebarToggle" class="icon-button sidebar-toggle" type="button" aria-label="Perkecil navigasi" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 6v12"/></svg>
+          </button>
+          <div class="topbar-page">
+            <span class="topbar-breadcrumb">WORKSPACE <span aria-hidden="true">/</span> ADMIN</span>
+            <strong id="currentPageTitle">Ikhtisar</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="headerAdminEmail" class="topbar-admin-email"></span>
+          <button id="themeToggle" class="icon-button theme-toggle" type="button" aria-label="Aktifkan mode terang" title="Ganti tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+          <button id="signOutButton" class="button button-secondary sign-out-button" type="button"><span aria-hidden="true">↪</span> Keluar</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <section id="dashboardView" class="admin-view dashboard-view">
+          <div id="dashboardSkeleton" class="dashboard-skeleton" aria-label="Memuat ringkasan dashboard">
+            <div class="skeleton skeleton-title"></div><div class="skeleton-grid"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+            <div class="skeleton skeleton-chart"></div>
+          </div>
+          <div id="dashboardContent" hidden>
+            <header class="welcome-banner">
+              <div>
+                <span class="eyebrow">PORTFOLIO OVERVIEW</span>
+                <h1 id="welcomeTitle">Selamat datang</h1>
+                <p>Berikut ringkasan konten dan aktivitas terbaru website Anda.</p>
+              </div>
+              <div class="welcome-date"><span class="date-icon" aria-hidden="true">◷</span><span id="dashboardDate"></span></div>
+            </header>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <span class="stat-icon stat-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5v-13Z"/><path d="m4.5 6 7.5 3.5L19.5 6M12 10v11"/></svg></span>
+                <span class="stat-label">Proyek dikelola</span><strong id="statProjects" class="stat-value">—</strong><small>Item pada portofolio</small>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-icon-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+                <span class="stat-label">Bidang keahlian</span><strong id="statSkills" class="stat-value">—</strong><small>Area yang ditampilkan</small>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-icon-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+                <span class="stat-label">Foto galeri</span><strong id="statGallery" class="stat-value">—</strong><small>Foto yang dipublikasikan</small>
+              </article>
+              <article class="stat-card stat-card-attention">
+                <span class="stat-icon stat-icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+                <span class="stat-label">Perlu ditinjau</span><strong id="statPendingComments" class="stat-value">—</strong><small>Dari komentar terbaru yang dimuat</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid dashboard-grid-charts">
+              <section class="dashboard-card activity-card">
+                <div class="dashboard-card-heading">
+                  <div><span class="eyebrow">AKTIVITAS KOMUNITAS</span><h2>Komentar masuk</h2><p id="activitySummary">Ringkasan dari komentar yang tersimpan.</p></div>
+                  <label class="chart-filter"><span class="sr-only">Rentang waktu grafik komentar</span>
+                    <select id="activityRange"><option value="7">7 hari</option><option value="30">30 hari</option></select>
+                  </label>
+                </div>
+                <div id="activityChart" class="activity-chart" role="img" aria-label="Grafik komentar masuk per hari"></div>
+              </section>
+              <section class="dashboard-card category-card">
+                <div class="dashboard-card-heading"><div><span class="eyebrow">PORTFOLIO MIX</span><h2>Proyek per kategori</h2><p>Distribusi proyek yang dikelola.</p></div></div>
+                <div id="projectCategoryChart" class="category-chart"></div>
+              </section>
+            </div>
+
+            <div class="dashboard-grid dashboard-grid-lower">
+              <section class="dashboard-card recent-card">
+                <div class="dashboard-card-heading">
+                  <div><span class="eyebrow">KOMUNITAS</span><h2>Komentar terbaru</h2><p>Aktivitas terbaru dari pengunjung.</p></div>
+                  <button class="text-action" type="button" data-open-admin-view="comments">Lihat semua <span aria-hidden="true">↗</span></button>
+                </div>
+                <div id="dashboardRecentComments" class="recent-activity-list"></div>
+              </section>
+              <section class="dashboard-card moderation-card">
+                <div class="dashboard-card-heading">                <div><span class="eyebrow">MODERASI</span><h2>Status komentar</h2><p>Ringkasan komentar terbaru yang dimuat.</p></div></div>
+                <div class="moderation-summary">
+                  <div id="commentDonut" class="comment-donut" role="img" aria-label="Diagram status komentar"><span id="commentDonutTotal">0</span></div>
+                  <div id="commentStatusLegend" class="comment-status-legend"></div>
+                </div>
+              </section>
+            </div>
+
+            <section class="dashboard-card dashboard-notifications-card">
+              <div class="dashboard-card-heading">
+                <div><span class="eyebrow">INBOX</span><h2>Notifikasi terbaru</h2><p id="dashboardNotificationCount">Notifikasi dari aktivitas komentar.</p></div>
+                <button class="text-action" type="button" data-open-admin-view="comments">Buka kotak masuk <span aria-hidden="true">↗</span></button>
+              </div>
+              <div id="dashboardNotificationsList" class="dashboard-notifications-list"></div>
+            </section>
+
+            <section class="dashboard-card quick-actions-card">
+              <div class="dashboard-card-heading"><div><span class="eyebrow">SHORTCUTS</span><h2>Akses cepat</h2><p>Lanjutkan pekerjaan umum dengan satu klik.</p></div></div>
+              <div class="quick-actions">
+                <button class="quick-action" type="button" data-open-admin-view="content" data-editor-section="projects"><span class="quick-action-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5v-13Z"/><path d="m4.5 6 7.5 3.5L19.5 6M12 10v11"/></svg></span><span><strong>Kelola proyek</strong><small>Tambah atau perbarui karya</small></span><span class="quick-arrow">↗</span></button>
+                <button class="quick-action" type="button" data-open-admin-view="content" data-editor-section="gallery"><span class="quick-action-icon quick-action-purple"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span><strong>Perbarui galeri</strong><small>Atur dokumentasi foto</small></span><span class="quick-arrow">↗</span></button>
+                <button class="quick-action" type="button" data-open-admin-view="content" data-editor-section="skills"><span class="quick-action-icon quick-action-cyan"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><strong>Atur keahlian</strong><small>Perbarui bidang teknologi</small></span><span class="quick-arrow">↗</span></button>
+                <button class="quick-action" type="button" data-open-admin-view="comments"><span class="quick-action-icon quick-action-amber"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h2A7.5 7.5 0 0 1 20 11.5Z"/></svg></span><span><strong>Moderasi komentar</strong><small>Periksa pesan pengunjung</small></span><span class="quick-arrow">↗</span></button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="editorPanel" class="panel admin-view editor-panel" hidden>
+          <div class="editor-heading">
+            <div><span class="eyebrow">CONTENT MANAGEMENT</span><h2>Kelola konten website</h2><p>Edit informasi dengan formulir. Perubahan baru tampil setelah disimpan dan dipublikasikan.</p></div>
+          </div>
+          <nav id="editorNavigation" class="editor-tabs" aria-label="Bagian konten website"></nav>
+          <p id="editorSectionHelp" class="editor-help"></p>
+          <div id="visualEditor" class="visual-editor" aria-live="polite"></div>
+          <p id="editorDirtyState" class="editor-dirty-state" role="status" aria-live="polite">Semua perubahan sudah tersimpan.</p>
+          <div class="editor-actions">
+            <button id="reloadButton" class="button button-secondary" type="button">Muat ulang dari database</button>
+            <button id="saveButton" class="button button-primary" type="button">Simpan &amp; publikasikan</button>
+          </div>
+        </section>
+
+        <section id="commentsPanel" class="panel admin-view comments-panel" hidden>
+          <div class="editor-heading">
+            <div><span class="eyebrow">COMMUNITY MANAGEMENT</span><h2>Komentar pengunjung</h2><p>Komentar baru menunggu persetujuan. Daftar dan notifikasi diperbarui otomatis.</p></div>
+            <div class="comment-toolbar">
+              <label class="sound-toggle"><input id="notificationSound" type="checkbox"> Suara notifikasi</label>
+              <button id="reloadCommentsButton" class="button button-secondary" type="button">Muat ulang</button>
+            </div>
+          </div>
+          <section class="notification-panel" aria-labelledby="notificationHeading">
+            <div class="notification-heading">
+              <h3 id="notificationHeading"><svg class="notification-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notifikasi <span id="unreadNotificationCount" class="notification-count">0</span></h3>
+              <button id="markAllNotificationsRead" class="button button-secondary" type="button">Tandai dibaca</button>
+            </div>
+            <div id="adminNotifications" class="admin-notifications"></div>
+          </section>
+          <div class="comments-filter-row">
+            <label class="filter-field" for="commentFilter"><span>Status</span>
+              <select id="commentFilter">
+                <option value="pending">Menunggu persetujuan</option><option value="approved">Sudah disetujui</option><option value="rejected">Ditolak</option><option value="spam">Spam</option><option value="all">Semua komentar</option>
+              </select>
+            </label>
+            <label class="filter-field search-field" for="commentSearch"><span>Cari komentar</span>
+              <input id="commentSearch" type="search" placeholder="Cari nama atau isi komentar">
+            </label>
+            <label class="filter-field sort-field" for="commentSort"><span>Urutkan</span>
+              <select id="commentSort"><option value="newest">Terbaru</option><option value="oldest">Terlama</option></select>
+            </label>
+          </div>
+          <p id="commentStatus" class="notice notice-info" role="status" aria-live="polite"></p>
+          <div id="adminCommentList" class="admin-comment-list"></div>
+          <nav id="commentPagination" class="comment-pagination" aria-label="Halaman komentar">
+            <span id="commentPageSummary">Halaman 1</span>
+            <div><button id="commentPreviousPage" class="button button-secondary" type="button">Sebelumnya</button><button id="commentNextPage" class="button button-secondary" type="button">Berikutnya</button></div>
+          </nav>
+        </section>
+
+        <section id="accountPanel" class="panel admin-view account-panel" hidden>
+          <div class="account-page-heading"><span class="eyebrow">ACCOUNT &amp; SECURITY</span><h2>Akun &amp; keamanan</h2><p>Perbarui kredensial administrator dengan verifikasi password saat ini.</p></div>
+          <section class="account-settings" aria-labelledby="accountSettingsHeading">
+            <div class="account-heading">
+              <span class="account-security-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div><h3 id="accountSettingsHeading">Pengaturan administrator</h3><p>Password baru harus berisi 12–72 karakter.</p></div>
+            </div>
+            <form id="accountForm" class="account-form">
+              <div class="account-fields">
+                <div class="account-field"><label for="accountEmail">Email admin</label><input id="accountEmail" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+                <div class="account-field"><label for="currentAdminPassword">Password saat ini</label><input id="currentAdminPassword" name="currentPassword" type="password" autocomplete="current-password" required></div>
+                <div class="account-field"><label for="newAdminPassword">Password baru <span>(opsional)</span></label><input id="newAdminPassword" name="newPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password"></div>
+                <div class="account-field"><label for="confirmAdminPassword">Ulangi password baru</label><input id="confirmAdminPassword" name="confirmPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password"></div>
+              </div>
+              <p id="accountStatus" class="notice" role="status" aria-live="polite" hidden></p>
+              <button class="button button-primary" type="submit">Simpan pengaturan akun <span aria-hidden="true">↗</span></button>
+            </form>
+          </section>
+          <div class="session-info"><span class="session-info-icon" aria-hidden="true">✓</span><div><strong>Sesi admin aktif</strong><p>Sesi menggunakan cookie server dan proteksi CSRF. Gunakan tombol Keluar untuk menutup sesi ini.</p></div></div>
+        </section>
+      </div>
+      <footer class="admin-footer"><span>PORTFOLIO CONTROL CENTER</span><span>Perubahan hanya dipublikasikan setelah disimpan.</span></footer>
     </div>
   </section>
 
-  <section id="commentsPanel" class="panel comments-panel" hidden>
-    <div class="editor-heading">
-      <div>
-        <h2>Komentar pengunjung</h2>
-        <p>Komentar baru menunggu persetujuan sebelum tampil di halaman publik.</p>
+  <p id="statusMessage" class="notice global-notice" role="status" aria-live="polite" hidden></p>
+
+  <dialog id="adminConfirmDialog" class="admin-dialog" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogMessage">
+    <form method="dialog" class="confirm-dialog-content">
+      <span class="confirm-dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="M12 8v5m0 3h.01"/></svg></span>
+      <h2 id="confirmDialogTitle">Konfirmasi tindakan</h2>
+      <p id="confirmDialogMessage"></p>
+      <div class="confirm-dialog-actions">
+        <button id="confirmDialogCancel" class="button button-secondary" type="submit" value="cancel">Batalkan</button>
+        <button id="confirmDialogAccept" class="button button-danger" type="submit" value="confirm">Lanjutkan</button>
       </div>
-      <button id="reloadCommentsButton" class="button button-secondary" type="button">Muat ulang</button>
-    </div>
-    <label for="commentFilter">Tampilkan</label>
-    <select id="commentFilter">
-      <option value="pending">Menunggu persetujuan</option>
-      <option value="approved">Sudah disetujui</option>
-      <option value="rejected">Ditolak</option>
-      <option value="all">Semua komentar</option>
-    </select>
-    <p id="commentStatus" class="notice notice-info" role="status" aria-live="polite"></p>
-    <div id="adminCommentList" class="admin-comment-list"></div>
-  </section>
+    </form>
+  </dialog>
 </main>
-<script src="js/api-client.js?v=1"></script>
-<script src="js/admin.js?v=4"></script>
+<script src="js/api-client.js?v=4"></script>
+<script src="js/admin.js?v=10"></script>
 </body>
 </html>
