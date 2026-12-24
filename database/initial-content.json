@@ -41,13 +41,13 @@
     "name": "Abdul Malik",
     "roles": [
       "Mahasiswa Teknologi Informasi",
-      "Web & IoT Enthusiast",
+      "Minat Pengembangan Web & IoT",
       "Wirausaha"
     ],
     "tagline": "Belajar, Berkarya, dan Bertumbuh Lewat Teknologi",
-    "heroHeadline": "Building Digital Experiences That Make an Impact.",
-    "heroSubheadline": "I'm a passionate Information Technology student, developer, and digital innovator who transforms ideas into functional digital solutions.",
-    "availability": "Available for Projects",
+    "heroHeadline": "Membangun solusi digital yang memberi dampak.",
+    "heroSubheadline": "Saya mahasiswa Teknologi Informasi yang mempelajari pengembangan web, IoT, dan robotika, lalu menerapkannya dalam proyek digital dan prototipe.",
+    "availability": "Terbuka untuk kolaborasi proyek",
     "introduction": "Saya mahasiswa Teknologi Informasi Universitas Annuqayah yang senang mengeksplorasi web, IoT, dan robotika. Di luar teknologi, saya juga terlibat dalam usaha distribusi LPG, ritel, dan pengiriman tembakau Madura.",
     "heroImage": "assets/images/hero-portrait.jpg",
     "aboutImage": "assets/images/about-portrait.png",
@@ -108,11 +108,11 @@
     ]
   },
   "skills": {
-    "subtitle": "Area teknologi yang sedang saya pelajari melalui perkuliahan dan proyek.",
+    "subtitle": "Bidang teknologi yang sedang saya pelajari dan terapkan melalui perkuliahan serta proyek.",
     "items": [
       {
-        "title": "Web Development",
-        "description": "Membangun website dengan fondasi web modern.",
+        "title": "Pengembangan Web",
+        "description": "Membangun situs dan aplikasi web dengan teknologi modern.",
         "image": "assets/images/3d-web-development.svg",
         "imageAlt": "Ilustrasi isometrik laptop pengembangan web",
         "tags": [
@@ -120,12 +120,12 @@
           "CSS",
           "JavaScript",
           "PHP",
-          "Website Development"
+          "Pengembangan Situs"
         ]
       },
       {
-        "title": "IoT Development",
-        "description": "Perangkat yang saling terhubung dan dapat dipantau.",
+        "title": "Pengembangan IoT",
+        "description": "Menghubungkan perangkat, sensor, dan sistem pemantauan.",
         "image": "assets/images/3d-iot-systems.svg",
         "imageAlt": "Ilustrasi isometrik papan IoT dan sensor",
         "tags": [
@@ -136,8 +136,8 @@
         ]
       },
       {
-        "title": "Robotics",
-        "description": "Merancang dan menguji prototipe robot.",
+        "title": "Robotika",
+        "description": "Mengeksplorasi perancangan dan prototipe sistem robotika.",
         "image": "assets/images/3d-robotics.svg",
         "imageAlt": "Ilustrasi isometrik lengan robot",
         "tags": [
@@ -149,7 +149,7 @@
     ]
   },
   "projects": {
-    "subtitle": "Pilihan karya dan eksplorasi yang mencerminkan minat serta proses belajar saya.",
+    "subtitle": "Proyek dan eksplorasi yang menunjukkan minat, proses, serta teknologi yang saya gunakan.",
     "filters": [
       {
         "label": "Semua Proyek",
@@ -186,6 +186,12 @@
           "Kamera",
           "AI"
         ],
+        "role": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "demoUrl": "",
+        "repositoryUrl": "",
         "detail": "Eksplorasi prototipe robot mini dengan ESP32 serta sensor, kamera, dan konsep kecerdasan buatan. Fokusnya pada pengenalan integrasi perangkat dan sistem."
       },
       {
@@ -199,6 +205,12 @@
           "Robotika",
           "Lingkungan"
         ],
+        "role": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "demoUrl": "",
+        "repositoryUrl": "",
         "detail": "Konsep prototipe robot atau sistem untuk membantu mengangkat sampah dari area sungai. Proyek ini mengeksplorasi teknologi yang berorientasi pada permasalahan lingkungan."
       },
       {
@@ -216,6 +228,12 @@
           "GPS",
           "Leaflet"
         ],
+        "role": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "demoUrl": "",
+        "repositoryUrl": "",
         "detail": "Proyek web layanan lokal dengan katalog dan pencarian produk, keranjang, checkout, akun pemesan, serta dashboard admin dan kurir. Fitur pelacakan menampilkan status pesanan dan lokasi GPS kurir di peta ketika kurir mengaktifkan GPS. Dikembangkan menggunakan PHP, JavaScript, MySQL, dan Leaflet dengan peta OpenStreetMap. Galeri menampilkan antarmuka publik; dashboard admin dan kurir memerlukan lingkungan PHP/MySQL lokal.",
         "screenshots": [
           {
@@ -275,12 +293,18 @@
           "Riset",
           "Manajemen risiko"
         ],
+        "role": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "demoUrl": "",
+        "repositoryUrl": "",
         "detail": "Catatan pembelajaran pribadi tentang saham dan aset digital, mencakup riset informasi, pengamatan tren, serta manajemen risiko."
       }
     ]
   },
   "businesses": {
-    "subtitle": "Kegiatan usaha yang saya jalani di bidang distribusi, ritel, dan pengiriman.",
+    "subtitle": "Di luar teknologi, saya juga terlibat dalam usaha distribusi, ritel, dan pengiriman di Madura.",
     "items": [
       {
         "icon": "lpg",

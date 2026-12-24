@@ -99,7 +99,7 @@
       throw new Error("Alamat email tidak valid.");
     }
     if (!publicCsrfToken) await loadComments();
-    await request("comments", "POST", { name: cleanName, email: cleanEmail, message: cleanMessage, website });
+    return request("comments", "POST", { name: cleanName, email: cleanEmail, message: cleanMessage, website });
   }
 
   async function updateCommentStatus(id, status) {

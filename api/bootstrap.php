@@ -23,11 +23,11 @@ function json_response(array $payload, int $status = 200): void
     exit;
 }
 
-function database(): PDO
+function application_config(): array
 {
-    static $connection = null;
-    if ($connection instanceof PDO) {
-        return $connection;
+    static $config = null;
+    if (is_array($config)) {
+        return $config;
     }
 
     $configPath = dirname(__DIR__) . '/config.local.php';
@@ -38,7 +38,22 @@ function database(): PDO
         );
     }
 
-    $config = require $configPath;
+    $loadedConfig = require $configPath;
+    if (!is_array($loadedConfig)) {
+        throw new ApiException('Format config.local.php tidak valid.', 503);
+    }
+    $config = $loadedConfig;
+    return $config;
+}
+
+function database(): PDO
+{
+    static $connection = null;
+    if ($connection instanceof PDO) {
+        return $connection;
+    }
+
+    $config = application_config();
     $settings = is_array($config) ? ($config['database'] ?? null) : null;
     if (!is_array($settings) || empty($settings['host']) || empty($settings['name']) ||
         empty($settings['username'])) {

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/email-notifier.php';
 
 try {
     $action = $_GET['action'] ?? '';
@@ -127,7 +128,15 @@ try {
             }
             throw $error;
         }
-        json_response(['message' => 'Komentar terkirim dan menunggu persetujuan admin.'], 201);
+        $config = application_config();
+        $emailNotification = send_comment_notification_email(
+            is_array($config['mail'] ?? null) ? $config['mail'] : [],
+            ['id' => $commentId, 'name' => $name, 'email' => $email, 'message' => $message]
+        );
+        json_response([
+            'message' => 'Komentar terkirim dan menunggu persetujuan admin.',
+            'emailNotification' => $emailNotification,
+        ], 201);
     }
 
     if ($action === 'login' && $method === 'POST') {

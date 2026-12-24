@@ -43,7 +43,7 @@ input { min-height: 46px; padding: 10px 12px; }
 select { min-height: 42px; margin: 8px 0 14px; padding: 8px 11px; }
 textarea { display: block; min-height: 58vh; padding: 16px; resize: vertical; font: .78rem/1.65 Consolas, "Courier New", monospace; tab-size: 2; }
 input:focus, textarea:focus, select:focus { border-color: #8ca6ff; box-shadow: 0 0 0 3px rgba(101, 133, 255, .16); }
-.button { min-height: 42px; padding: 9px 14px; border: 1px solid transparent; border-radius: 10px; color: white; font-size: .82rem; font-weight: 750; cursor: pointer; }
+.button { min-height: 42px; padding: 9px 14px; border: 1px solid transparent; border-radius: 10px; color: white; font-size: .82rem; font-weight: 750; cursor: pointer; text-decoration: none; }
 .button:disabled { cursor: wait; opacity: .58; }
 .button-primary { background: linear-gradient(120deg, var(--blue), var(--purple)); }
 .button-secondary { border-color: var(--line); background: rgba(255, 255, 255, .04); }
@@ -270,6 +270,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .icon-button:hover { transform: translateY(-1px); border-color: rgba(112, 171, 255, .4); background: rgba(74, 128, 217, .1); color: #fff; }
 .icon-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .sign-out-button { min-height: 38px; padding: 7px 11px; font-size: .69rem; }
+.public-view-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 7px 11px; white-space: nowrap; font-size: .69rem; }
 .admin-content { width: min(1440px, 100%); flex: 1; margin: 0 auto; padding: clamp(20px, 3vw, 38px); }
 .admin-view { animation: admin-view-in .28s ease both; }
 @keyframes admin-view-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
@@ -523,6 +524,9 @@ html[data-theme="light"] .icon-button { border-color: rgba(53, 73, 110, .16); ba
   .topbar-leading, .topbar-actions { gap: 9px; }
   .topbar-breadcrumb { font-size: .48rem; }
   .topbar-page > strong { font-size: .76rem; }
+  .public-view-button { width: 38px; min-width: 38px; gap: 0; overflow: hidden; padding: 0; font-size: 0; }
+  .public-view-button > span:first-child { font-size: .9rem; }
+  .public-view-label { display: none; }
   .sign-out-button { width: 38px; min-width: 38px; justify-content: center; overflow: hidden; padding: 0; font-size: 0; }
   .sign-out-button span { font-size: .9rem; }
   .admin-content { padding: 20px 15px 26px; }

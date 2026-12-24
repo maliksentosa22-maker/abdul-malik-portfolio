@@ -54,6 +54,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     const safeURL = /^https?:\/\//i.test(url) ? url : "#";
     return `<a class="${className}" href="${text(safeURL)}" target="_blank" rel="noopener noreferrer">${icon}${text(label)}</a>`;
   };
+  const projectCategoriesBySkill = {
+    "web development": ["web"],
+    "pengembangan web": ["web"],
+    "iot development": ["iot"],
+    "pengembangan iot": ["iot"],
+    robotics: ["robotics"],
+    robotika: ["robotics"]
+  };
 
   document.title = `${data.profile.name} | Portofolio Pribadi`;
   $('meta[name="description"]').content = data.profile.introduction;
@@ -61,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     <section id="home">
       <div class="container hero">
         <div class="hero-copy">
-          <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> INFORMATION TECHNOLOGY</span>
+          <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> TEKNOLOGI INFORMASI</span>
           <p class="availability reveal"><span aria-hidden="true"></span>${text(data.profile.availability)}</p>
           <h1 class="reveal"><span>${text(data.profile.name.split(" ")[0].toUpperCase())}</span><span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
           <p class="roles reveal" aria-label="${text(data.profile.roles.join(", "))}">
@@ -71,8 +79,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           <p class="tag reveal">${text(data.profile.tagline)}</p>
           <p class="desc reveal">${text(data.profile.heroSubheadline)}</p>
           <div class="hero-btns">
-            <a class="btn btn-primary magnetic" href="#projects">Explore My Portfolio <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost magnetic" href="assets/cv/abdul-malik-cv.pdf" download>Download CV</a>
+            <a class="btn btn-primary magnetic" href="#projects">Jelajahi proyek <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost magnetic" href="assets/cv/abdul-malik-cv.pdf" download>Unduh CV</a>
           </div>
         </div>
         <div class="profile-card-fan reveal" role="group" aria-label="Kartu profil ${text(data.profile.name)}">
@@ -94,19 +102,19 @@ document.addEventListener("DOMContentLoaded", async () => {
           <ul class="profile-focus-strip" aria-label="Bidang fokus">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
-              <span>Web<br>Development</span>
+              <span>Pengembangan<br>Web</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"></path></svg>
-              <span>Embedded<br>Systems</span>
+              <span>Sistem<br>Terbenam</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle><path d="m11 7-5 9m7-9 5 9M7 18h10"></path></svg>
-              <span>IoT &amp;<br>Smart Tech</span>
+              <span>IoT &amp;<br>Teknologi Cerdas</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 17v-5m6 5V7m6 10V4"></path><path d="m4 8 5-4 4 3 6-5"></path></svg>
-              <span>Digital<br>Innovation</span>
+              <span>Inovasi<br>Digital</span>
             </li>
           </ul>
         </div>
@@ -156,11 +164,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     <section id="skills"><div class="container">
       <h2 class="reveal">KEAHLIAN <span class="grad-text">TEKNIS</span></h2>
       <p class="lead reveal">${text(data.skills.subtitle)}</p>
-      <div class="grid g2">${data.skills.items.map(item => `
+      <div class="grid g2">${data.skills.items.map(item => {
+        const categories = projectCategoriesBySkill[String(item.title).trim().toLowerCase()] || [];
+        const relatedProjects = data.projects.items
+          .map((project, projectIndex) => ({ project, projectIndex }))
+          .filter(({ project }) => categories.includes(project.category));
+        return `
         <article class="card reveal skill-card">
           <div class="skill-visual"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy" decoding="async"></div>
-          <div class="skill-copy"><h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags, true)}</div>
-        </article>`).join("")}
+          <div class="skill-copy">
+            <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags, true)}
+            ${relatedProjects.length ? `<div class="skill-examples"><strong>Proyek terkait</strong>${relatedProjects.map(({ project, projectIndex }) => `<a href="#project-${projectIndex}" data-project-proof="${text(project.category)}">${text(project.title)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
+          </div>
+        </article>`;
+      }).join("")}
       </div>
     </div></section>
 
@@ -171,12 +188,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         ${data.projects.filters.map((filter, index) => `<button class="project-filter${index === 0 ? " active" : ""}" type="button" data-project-filter="${text(filter.value)}" aria-pressed="${index === 0}">${text(filter.label)}</button>`).join("")}
       </div>
       <div class="grid g3">${data.projects.items.map((item, index) => `
-        <article class="card reveal project-card${item.featured ? " project-featured" : ""}" data-project-category="${text(item.category)}">
+        <article id="project-${index}" class="card reveal project-card${item.featured ? " project-featured" : ""}" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy" decoding="async">`).join("")}</div>`
             : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}${item.imageLayout === "wide" ? " project-thumb-wide" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy" decoding="async"></div>`}
           <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
-          <button class="btn btn-ghost btn-sm" type="button" data-project-detail="${index}">Detail Proyek</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-project-detail="${index}">Lihat studi kasus</button>
         </article>`).join("")}
       </div>
     </div></section>
@@ -213,7 +230,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     <section id="interest"><div class="container">
       <h2 class="reveal">MINAT <span class="grad-text">LAINNYA</span></h2>
       <div class="interest-cloud">${data.interests.map(interest => `<span>${text(interest.title)}</span>`).join("")}</div>
-      <h2 class="reveal">GALERI</h2><p class="lead reveal">Dokumentasi kegiatan dan proses belajar.</p>
+      <h2 class="reveal">GALERI</h2><p class="lead reveal">Dokumentasi kegiatan, pembelajaran, dan proses berkarya.</p>
       <div class="gallery" aria-label="Galeri dokumentasi">
         <div class="gallery-viewport">
           <div class="gallery-track gallery-track-left">
@@ -242,7 +259,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <form id="commentForm" class="card comment-form">
           <label for="commentName">Nama panggilan</label>
           <input id="commentName" name="name" type="text" maxlength="60" autocomplete="nickname" required>
-          <label for="commentEmail">Email <span>(opsional, tidak ditampilkan)</span></label>
+          <label for="commentEmail">Email <span>(opsional, tidak ditampilkan; untuk membalas)</span></label>
           <input id="commentEmail" name="email" type="email" maxlength="254" autocomplete="email">
           <label for="commentMessage">Komentar</label>
           <textarea id="commentMessage" name="message" maxlength="2000" rows="5" required></textarea>
@@ -280,7 +297,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
           <label for="contactMessage">Pesan</label>
           <textarea id="contactMessage" name="message" rows="5" maxlength="2000" required></textarea>
-          <button class="btn btn-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-primary" type="submit">Kirim pesan <span aria-hidden="true">↗</span></button>
           <p id="contactFormStatus" class="comment-form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -340,7 +357,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const reply = document.createElement("div");
         reply.className = "comment-reply";
         const replyHeading = document.createElement("strong");
-        replyHeading.textContent = "Abdul Malik · Author";
+        replyHeading.textContent = "Abdul Malik · Pemilik portofolio";
         const replyText = document.createElement("p");
         replyText.textContent = comment.reply_message;
         reply.append(replyHeading, replyText);
@@ -372,14 +389,29 @@ document.addEventListener("DOMContentLoaded", async () => {
     commentSubmitButton.disabled = true;
     setCommentFormStatus("Mengirim komentar...");
     try {
-      await window.portfolioStore.submitComment(
+      const result = await window.portfolioStore.submitComment(
         $("#commentName").value,
         $("#commentEmail").value,
         $("#commentMessage").value,
         $("#commentWebsite").value
       );
       commentForm.reset();
-      setCommentFormStatus("Komentar terkirim dan menunggu persetujuan admin.", "comment-success");
+      if (result.emailNotification === "sent") {
+        setCommentFormStatus(
+          "Komentar terkirim dan menunggu persetujuan admin. Notifikasi email telah dikirim ke admin.",
+          "comment-success"
+        );
+      } else if (result.emailNotification === "not_configured" || result.emailNotification === "failed") {
+        const detail = result.emailNotification === "not_configured"
+          ? "SMTP email admin belum dikonfigurasi."
+          : "Notifikasi email admin gagal dikirim.";
+        setCommentFormStatus(
+          `Komentar tetap tersimpan dan menunggu moderasi. ${detail} Admin tetap dapat melihatnya di dashboard.`,
+          "comment-warning"
+        );
+      } else {
+        setCommentFormStatus("Komentar terkirim dan menunggu persetujuan admin.", "comment-success");
+      }
     } catch (error) {
       setCommentFormStatus(error.message, "comment-error");
     } finally {
@@ -451,7 +483,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }).join("")}</ul>
       </nav>
       <div class="footer-column">
-        <h5>Ikuti saya</h5>
+        <h5>Temukan saya</h5>
         <ul id="socials" class="footer-social-list">${data.contacts.filter(contact => ["instagram", "github"].includes(contact.type)).map(contact => `<li>${externalLink(contactHref(contact), contact.label, "", contactIcon(contact))}</li>`).join("")}</ul>
       </div>
       <div class="footer-column footer-admin-column">
@@ -465,7 +497,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         </a>
       </div>
     </div>
-    <p class="copy">© <span id="year">${new Date().getFullYear()}</span> ${text(data.profile.name)}. All rights reserved.</p>
+    <p class="copy">© <span id="year">${new Date().getFullYear()}</span> ${text(data.profile.name)}. Hak cipta dilindungi.</p>
   </div>`;
 
   function contactHref(contact) {
@@ -926,16 +958,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  $$("[data-project-filter]").forEach(button => button.addEventListener("click", () => {
-    const selectedCategory = button.dataset.projectFilter;
-    $$("[data-project-filter]").forEach(filter => {
-      const active = filter === button;
+  const projectFilterButtons = $$("[data-project-filter]");
+  const setProjectFilter = selectedCategory => {
+    projectFilterButtons.forEach(filter => {
+      const active = filter.dataset.projectFilter === selectedCategory;
       filter.classList.toggle("active", active);
       filter.setAttribute("aria-pressed", String(active));
     });
     projectCards.forEach(card => {
       card.hidden = selectedCategory !== "all" && card.dataset.projectCategory !== selectedCategory;
     });
+  };
+  projectFilterButtons.forEach(button => button.addEventListener("click", () => {
+    setProjectFilter(button.dataset.projectFilter);
+  }));
+  $$("[data-project-proof]").forEach(link => link.addEventListener("click", () => {
+    setProjectFilter(link.dataset.projectProof);
   }));
 
   $$(".hero-copy, .grid, .timeline").forEach(group => {
@@ -959,12 +997,30 @@ document.addEventListener("DOMContentLoaded", async () => {
   const projectDialog = $("#projectDialog");
   const projectDialogGallery = $("#projectDialogGallery");
   const projectDialogScreenshotsTitle = $("#projectDialogScreenshotsTitle");
+  const projectDialogCaseStudy = $("#projectDialogCaseStudy");
+  const projectDialogLinks = $("#projectDialogLinks");
   $$("[data-project-detail]").forEach(button => button.addEventListener("click", () => {
     const project = data.projects.items[Number(button.dataset.projectDetail)];
     if (!project) throw new Error("Project details could not be found.");
     $("#projectDialogTitle").textContent = project.title;
     $("#projectDialogDescription").textContent = project.detail || project.description;
     $("#projectDialogTags").innerHTML = project.tags.map(tag => `<span>${text(tag)}</span>`).join("");
+    const caseStudySections = [
+      ["role", "Peran saya"],
+      ["challenge", "Tantangan"],
+      ["approach", "Pendekatan"],
+      ["outcome", "Hasil atau pembelajaran"]
+    ].filter(([key]) => typeof project[key] === "string" && project[key].trim());
+    projectDialogCaseStudy.innerHTML = caseStudySections.map(([key, label]) => `
+      <div><h3>${label}</h3><p>${text(project[key])}</p></div>`).join("");
+    projectDialogCaseStudy.hidden = caseStudySections.length === 0;
+    const projectLinks = [
+      ["demoUrl", "Buka demo"],
+      ["repositoryUrl", "Lihat repositori"]
+    ].filter(([key]) => typeof project[key] === "string" && /^https?:\/\//i.test(project[key]));
+    projectDialogLinks.innerHTML = projectLinks.map(([key, label]) => `
+      <a class="btn btn-ghost btn-sm" href="${text(project[key])}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`).join("");
+    projectDialogLinks.hidden = projectLinks.length === 0;
     const screenshots = project.screenshots || [];
     projectDialogScreenshotsTitle.hidden = screenshots.length === 0;
     projectDialogGallery.hidden = screenshots.length === 0;

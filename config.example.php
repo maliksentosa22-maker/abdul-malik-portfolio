@@ -8,4 +8,17 @@ return [
         'password' => '',
         'charset' => 'utf8mb4',
     ],
+    'mail' => [
+        'notification_email' => 'maliksentosa22@gmail.com',
+        'from_email' => '',
+        'from_name' => 'Abdul Malik Portfolio',
+        'smtp' => [
+            'host' => '',
+            'port' => 587,
+            'username' => '',
+            'password' => '',
+            'encryption' => 'tls',
+            'timeout' => 8,
+        ],
+    ],
 ];

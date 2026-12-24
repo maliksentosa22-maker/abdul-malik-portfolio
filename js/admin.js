@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "projects",
       label: "Proyek",
-      help: "Kelola proyek, kategori, deskripsi, gambar, dan teknologi yang digunakan.",
+      help: "Kelola ringkasan studi kasus, kontribusi, hasil atau pembelajaran, tautan demo, dan repositori setiap proyek.",
       fields: ["projects.subtitle", "projects.filters", "projects.items"]
     },
     {
@@ -118,6 +118,12 @@ document.addEventListener("DOMContentLoaded", () => {
     category: "Kategori",
     featured: "Tampilkan sebagai proyek unggulan",
     detail: "Detail tambahan",
+    role: "Peran saya",
+    challenge: "Tantangan",
+    approach: "Pendekatan",
+    outcome: "Hasil atau pembelajaran",
+    demoUrl: "Tautan demo",
+    repositoryUrl: "Tautan repositori GitHub",
     screenshots: "Screenshot proyek",
     filters: "Filter kategori",
     icon: "Ikon",
@@ -274,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "education.items.0.details": { label: "", value: "" },
       "skills.items": { title: "", description: "", image: "", imageAlt: "", tags: [] },
       "projects.filters": { label: "", value: "" },
-      "projects.items": { title: "", category: "web", featured: false, image: "", imageAlt: "", description: "", tags: [], detail: "" },
+      "projects.items": { title: "", category: "web", featured: false, image: "", imageAlt: "", description: "", tags: [], role: "", challenge: "", approach: "", outcome: "", demoUrl: "", repositoryUrl: "", detail: "" },
       "projects.items.0.screenshots": { src: "", alt: "", label: "" },
       "businesses.items": { icon: "", category: "", title: "", description: "", tags: [], link: { label: "", url: "" } },
       "organization.photos": { src: "", alt: "" },
@@ -378,7 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
       field.append(checkboxLabel);
     } else {
       const lastKey = path.split(".").pop();
-      const longText = /description|biography|introduction|headline|detail|quote|tagline|subtitle/i.test(lastKey) ||
+      const longText = /description|biography|introduction|headline|detail|quote|tagline|subtitle|challenge|approach|outcome/i.test(lastKey) ||
         (typeof value === "string" && value.length > 110);
       input = document.createElement(longText ? "textarea" : "input");
       input.id = `content-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
