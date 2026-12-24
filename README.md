@@ -4,7 +4,8 @@ Website portofolio yang dilengkapi dashboard admin, pengelolaan konten, galeri, 
 
 ## Situs publik
 
-https://portfolio-malik.rf.gd
+- **Portofolio publik:** https://portfolio-malik.rf.gd
+- **Dashboard admin:** https://portfolio-malik.rf.gd/admin.html
 
 ## Teknologi
 
